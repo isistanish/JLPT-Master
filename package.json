@@ -1,0 +1,111 @@
+{
+  "name": "openjlpt",
+  "version": "0.3.0",
+  "description": "Open, correctly-licensed JLPT N5–N1 dataset — 7,800+ words, 2,300+ kanji and 500+ grammar points with example sentences, as JSON, CSV and SQLite, plus a typed loader and CLI.",
+  "keywords": [
+    "anki",
+    "cli",
+    "csv",
+    "dataset",
+    "dictionary",
+    "flashcards",
+    "furigana",
+    "grammar",
+    "japanese",
+    "japanese-grammar",
+    "japanese-language",
+    "japanese-learning",
+    "japanese-vocabulary",
+    "jlpt",
+    "jlpt-grammar",
+    "jlpt-kanji",
+    "jlpt-n1",
+    "jlpt-n2",
+    "jlpt-n3",
+    "jlpt-n4",
+    "jlpt-n5",
+    "jlpt-vocabulary",
+    "jmdict",
+    "json",
+    "kana",
+    "kanji",
+    "kanjidic",
+    "language-learning",
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "nihongo",
+    "open-data",
+    "romaji",
+    "sqlite",
+    "tatoeba",
+    "vocabulary",
+    "yomitan"
+  ],
+  "license": "CC-BY-SA-4.0",
+  "author": "Evan Clan (https://github.com/evanclan)",
+  "homepage": "https://evanclan.github.io/OpenJLPT/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/evanclan/OpenJLPT.git"
+  },
+  "bugs": {
+    "url": "https://github.com/evanclan/OpenJLPT/issues"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/evanclan"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "openjlpt": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./data/*": "./data/*",
+    "./schema/*": "./schema/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "data/json",
+    "data/csv",
+    "schema",
+    "NOTICE.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "fetch": "tsx scripts/fetch-sources.ts",
+    "build:data": "tsx scripts/build-vocab.ts && tsx scripts/build-kanji.ts && tsx scripts/build-grammar.ts && tsx scripts/build-sqlite.ts && tsx scripts/build-meta.ts",
+    "build:grammar": "tsx scripts/build-grammar.ts && tsx scripts/build-sqlite.ts && tsx scripts/build-meta.ts",
+    "build": "npm run fetch && npm run build:data && npm run validate",
+    "validate": "tsx scripts/validate.ts",
+    "build:pkg": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/ts/*.test.ts",
+    "prepare": "npm run build:pkg",
+    "prepublishOnly": "npm run validate && npm test"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.3",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "better-sqlite3": "^13.0.3",
+    "fast-xml-parser": "^5.11.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
